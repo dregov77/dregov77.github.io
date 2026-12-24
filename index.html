@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111a24">
+<meta name="description" content="Katalog polskich paczek lektorskich Dregov77 do programu GameReader. Pobierz lektora lub dodaj repozytorium do swojej biblioteki.">
+<title>Dregov77 • Polski lektor do gier</title>
+<style>
+:root{color-scheme:dark;--bg:#0e151d;--surface:#15212c;--panel:#192832;--line:#30404a;--text:#f2f4ef;--muted:#a9bac5;--accent:#d9ee95;--accent-text:#19240a;--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button,a,input,select,summary{outline-offset:4px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+[hidden]{display:none!important}
+.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#111b24}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:75px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.03em;font-size:21px}
+.brand:hover{text-decoration:none}
+.mark{width:37px;height:37px;border-radius:11px;background:var(--accent);color:var(--accent-text);display:flex;align-items:center;justify-content:center;gap:3px;box-shadow:0 4px 20px #d9ee9519}
+.mark i{width:3px;background:currentColor;border-radius:4px;height:11px}
+.mark i:nth-child(2){height:21px}.mark i:nth-child(3){height:15px}.mark i:nth-child(4){height:26px}.mark i:nth-child(5){height:12px}
+nav{display:flex;gap:23px;align-items:center;font-size:14px;color:var(--muted);font-weight:600}
+nav a:hover{color:var(--text)}
+.hero{padding:53px 0 42px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 95% 0%,#24382d 0,transparent 58%),linear-gradient(120deg,#17242e,#101a23 70%)}
+.herogrid{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:46px}
+.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:750;color:var(--accent);text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,63px);letter-spacing:-.065em;line-height:1.05;margin:0 0 17px;font-weight:780;max-width:780px}
+h1 span{color:var(--accent)}
+.lead{max-width:640px;margin:0;color:#c0ced4;font-size:17px}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:43px;line-height:1.3;border-radius:10px;padding:10px 15px;border:1px solid var(--line);background:#20313c;color:var(--text);font-weight:650;font-size:14px;text-decoration:none;transition:background .15s,transform .15s}
+.btn:hover{background:#304551;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:760}
+.btn.primary:hover{background:#efffc0}
+.btn.ghost{background:transparent}
+.repo{padding:24px;background:#111b24cc;border:1px solid #3c504b;border-radius:var(--radius);box-shadow:0 15px 40px #0002;min-width:0}
+.repo h2{margin:0 0 7px;font-size:19px;letter-spacing:-.03em}
+.repo p{margin:0;color:var(--muted);font-size:14px}
+.repo-line{display:flex;gap:8px;margin:16px 0 10px}
+.repo-line input{width:0;flex:1;min-width:0;background:#0b141c;color:#c6d6cc;border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.4 ui-monospace,Consolas,monospace}
+.repo a{font-size:13px;color:var(--accent)}
+main{padding:40px 0 60px;min-height:55vh}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.042em;line-height:1.25;margin:0}
+.heading p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.search{display:flex;align-items:center;gap:9px;min-width:180px;flex:1;position:relative}
+.search input,select{height:45px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:var(--surface)}
+.search input{width:100%;padding-left:39px}
+.search:before{content:"";position:absolute;left:15px;width:11px;height:11px;border:2px solid var(--muted);border-radius:50%;pointer-events:none}
+.search:after{content:"";position:absolute;width:7px;height:2px;background:var(--muted);transform:rotate(45deg);left:27px;top:29px;pointer-events:none}
+select{max-width:100%;cursor:pointer}
+.status{color:var(--muted);font-size:13px;margin:0 0 18px;min-height:21px}
+.status.error{color:#ffd0c0}
+#status{margin-bottom:3px}
+#download-status{min-height:21px}
+@media(max-width:530px){#download-status{min-height:42px}}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
+.game{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-width:0;box-shadow:0 12px 25px #0002}
+.cover{height:184px;position:relative;background:linear-gradient(140deg,#2c404a,#16242e 60%,#263528);overflow:hidden;display:grid;place-items:center}
+.cover img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#101a23}
+.cover .fallback{color:#d5e6db;max-width:80%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.01em}
+.cover .fallback .mark{width:46px;height:46px;color:#d9ee95;background:#11201e;box-shadow:none}
+.content{padding:19px;min-width:0}
+.game-title{font-size:23px;line-height:1.15;letter-spacing:-.035em;margin:0 0 5px;overflow-wrap:anywhere}
+.byline{font-size:13px;color:var(--muted);margin:0 0 16px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 14px}
+.facts div{min-width:0}
+dt{font-size:11px;color:var(--muted);margin:0}
+dd{font-size:14px;font-weight:650;margin:1px 0 0;overflow-wrap:anywhere}
+.game-actions{display:flex;gap:7px;flex-wrap:wrap}
+.game-actions .primary{flex:1}
+details{margin-top:14px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--text);padding:6px 0}
+.description{white-space:pre-wrap;margin:8px 0}
+.details-list{margin:9px 0 0}
+.details-list div{margin:7px 0}
+.details-list dt{font-size:12px}
+.details-list dd{font-size:13px;word-break:break-word}
+.requirements{padding:0 0 0 17px}
+.requirements li{margin:7px 0}
+.requirements a{color:var(--accent);text-decoration:underline}
+.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:var(--radius);padding:35px;text-align:center;color:var(--muted)}
+.empty h3{margin:0;color:var(--text);font-size:19px}
+.empty p{margin:9px 0 0}
+.help{margin-top:53px;border-top:1px solid var(--line);padding-top:27px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:19px}
+.step{padding:17px 18px;border-left:2px solid #536e59;background:#14212a;border-radius:0 12px 12px 0}
+.step b{display:block;color:var(--accent);font-size:14px;margin-bottom:4px}
+.step p{color:var(--muted);margin:0;font-size:14px}
+.step a{text-decoration:underline}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:22px 0 27px}
+.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.foot a{color:var(--text)}
+.toast{position:fixed;z-index:5;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-text);font-size:14px;font-weight:700;padding:12px 18px;box-shadow:0 8px 25px #0005;border-radius:12px;max-width:calc(100% - 32px);width:max-content}
+@media(max-width:780px){.herogrid{grid-template-columns:1fr;gap:25px}.hero{padding:36px 0 30px}.steps{grid-template-columns:1fr;gap:10px}.top{min-height:67px}nav{gap:12px}.wrap{width:min(100% - 32px,1180px)}.repo{padding:18px}.heading{align-items:flex-start}}
+@media(max-width:450px){nav a:first-child{display:none}.brand{font-size:18px;gap:7px}.brand .mark{width:32px;height:32px}.tools select{flex:1}.tools .btn{flex:1}.search{flex-basis:100%}.repo-line{flex-wrap:wrap}.repo-line input{flex-basis:100%;width:100%}.repo-line button{width:100%}.heading{flex-wrap:wrap}}
+nav a[aria-current="page"]{color:var(--accent)}
+@media(max-width:530px){.top{flex-wrap:wrap;gap:7px;padding:12px 0}.top nav{width:100%;justify-content:space-between;gap:8px}nav a:first-child{display:inline}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="index.html" aria-label="Dregov77 – strona główna"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Dregov77</a>
+<nav aria-label="Menu"><a href="index.html#katalog" aria-current="page">Lektory</a><a href="spolszczenia.html">Spolszczenia</a><a href="#jak-zainstalowac">Instalacja</a><a href="https://github.com/dregov77/GameReader" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+</div></header>
+<section class="hero"><div class="wrap herogrid">
+<div><p class="eyebrow">Niezależne paczki do GameReadera</p><h1>Graj z <span>polskim lektorem.</span></h1>
+<p class="lead">Paczki lektorskie przygotowane przez Dregov77. Przeglądaj katalog, pobierz wybraną paczkę lub dodaj repozytorium do GameReadera.</p>
+<div class="actions"><a class="btn primary" href="#katalog">Przeglądaj lektory ↓</a><a class="btn ghost" href="https://www.gamereader.pl/pobierz" target="_blank" rel="noopener noreferrer">Pobierz GameReader ↗</a></div>
+</div>
+<aside class="repo" aria-labelledby="repo-title"><h2 id="repo-title">Repozytorium lektorów</h2><p>Skopiuj adres i dodaj go w ustawieniach repozytoriów GameReadera.</p>
+<div class="repo-line"><input id="repo-url" aria-label="Adres repozytorium" readonly value="https://raw.githubusercontent.com/dregov77/GameReader/main"><button id="copy-repo" class="btn primary" type="button">Kopiuj</button></div>
+<a href="https://raw.githubusercontent.com/dregov77/GameReader/main/index.json" target="_blank" rel="noopener noreferrer">Otwórz plik index.json ↗</a></aside>
+</div></section>
+<main class="wrap">
+<section id="katalog" aria-labelledby="catalog-title">
+<div class="heading"><div><h2 id="catalog-title">Katalog lektorów</h2><p id="count">Wczytywanie katalogu…</p></div><button id="all" type="button" class="btn ghost" hidden>Pokaż wszystkie gry</button></div>
+<div class="tools"><label class="search"><input id="query" type="search" aria-label="Szukaj gry" placeholder="Szukaj gry lub autora…" autocomplete="off"></label>
+<select id="sort" aria-label="Sortowanie"><option value="az">Nazwa A–Z</option><option value="za">Nazwa Z–A</option><option value="new">Najnowsze wydania</option><option value="size">Największe paczki</option></select>
+<button id="reload" type="button" class="btn ghost">Odśwież katalog</button></div>
+<p class="status" id="status" role="status" aria-live="polite">Łączenie z repozytorium GitHub…</p>
+<p class="status" id="download-status" role="status" aria-live="polite">Wczytywanie liczników pobrań…</p>
+<div id="list" class="list" aria-busy="true"><div class="empty"><h3>Wczytywanie lektorów…</h3></div></div>
+<noscript><p>Włącz JavaScript, aby odczytać bieżący katalog lektorów. <a href="https://github.com/dregov77/GameReader/releases">Lista wydań na GitHubie</a>.</p></noscript>
+</section>
+<section class="help" id="jak-zainstalowac"><h2>Jak korzystać z lektora?</h2><div class="steps">
+<div class="step"><b>1. Zainstaluj GameReader</b><p>Pobierz aplikację z <a href="https://www.gamereader.pl/pobierz" target="_blank" rel="noopener noreferrer">oficjalnej strony GameReadera</a>.</p></div>
+<div class="step"><b>2. Dodaj lektora</b><p>Dodaj adres repozytorium w aplikacji albo pobierz ZIP wybranej gry i zaimportuj paczkę w GameReaderze.</p></div>
+<div class="step"><b>3. Uruchom grę</b><p>Wybierz paczkę w aplikacji, włącz napisy w grze i skonfiguruj obszar odczytu. Sprawdź wymagania danej paczki.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><span>Dregov77 · Niezależne paczki lektorskie. Nie jest to oficjalna strona aplikacji GameReader.</span><span><a href="spolszczenia.html">Spolszczenia</a> · <a href="https://github.com/dregov77/GameReader" target="_blank" rel="noopener noreferrer">Repozytorium GitHub ↗</a></span></div></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+// index.json jest źródłem katalogu; GitHub Releases dostarcza liczniki. Strona niczego nie zapisuje na GitHub.
+const REPO = 'https://raw.githubusercontent.com/dregov77/GameReader/main';
+const INDEX = REPO + '/index.json';
+const PUBLIC_URL = 'https://dregov77.github.io/';
+const RELEASE_API = 'https://api.github.com/repos/dregov77/GameReader/releases';
+const DOWNLOAD_CACHE_KEY = 'dregov77-voicepack-downloads-v1';
+const DOWNLOAD_CACHE_TTL = 2*60*1000;
+const $ = id => document.getElementById(id);
+const ui = {list:$('list'),query:$('query'),sort:$('sort'),status:$('status'),count:$('count'),reload:$('reload'),all:$('all'),toast:$('toast'),downloads:$('download-status')};
+let packs = [], loaded = false, focus = new URLSearchParams(location.search).get('game') || '', toastTimer;
+let downloadCounts = new Map(), downloadsUpdated = 0, pendingAnchor = location.hash === '#jak-zainstalowac';
+const fmt = new Intl.NumberFormat('pl-PL',{maximumFractionDigits:1});
+const countFmt = new Intl.NumberFormat('pl-PL');
+const cmp = new Intl.Collator('pl',{numeric:true,sensitivity:'base'});
+const dateFmt = new Intl.DateTimeFormat('pl-PL',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Europe/Warsaw'});
+const dateTimeFmt = new Intl.DateTimeFormat('pl-PL',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Warsaw'});
+const str = x => typeof x === 'string' ? x.trim() : '';
+function normalize(x){return String(x??'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/\p{Diacritic}/gu,'');}
+function slug(x){return normalize(x).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function url(x){try{if(!str(x))return '';const u=new URL(x,INDEX);return u.protocol==='https:' && !u.username && !u.password ? u.href : '';}catch{return '';}}
+// Tylko konkretny plik wydania, nie całe wydanie ani starsze pliki gry.
+function downloadKey(x){
+ try{
+  const u=new URL(url(x)), parts=u.pathname.split('/');
+  if(u.hostname!=='github.com'||u.port||parts.length!==7||parts[1].toLowerCase()!=='dregov77'||parts[2].toLowerCase()!=='gamereader'||parts[3]!=='releases'||parts[4]!=='download'||!parts[5]||!parts[6])return '';
+  return JSON.stringify([decodeURIComponent(parts[5]),decodeURIComponent(parts[6])]);
+ }catch{return '';}
+}
+function validCount(n){return Number.isSafeInteger(n)&&n>=0;}
+function countLabel(key){const n=downloadCounts.get(key);return validCount(n)?countFmt.format(n):'—';}
+function readDownloadCache(){
+ try{
+  const c=JSON.parse(localStorage.getItem(DOWNLOAD_CACHE_KEY));
+  if(!c||!Number.isFinite(c.updated)||c.updated<=0||c.updated>Date.now()||!Array.isArray(c.entries))return;
+  downloadCounts=new Map(c.entries.filter(e=>Array.isArray(e)&&typeof e[0]==='string'&&validCount(e[1])));
+  downloadsUpdated=c.updated;
+ }catch{/* pamięć podręczna jest opcjonalna */}
+}
+function updateDownloadLabels(){
+ for(const n of ui.list.querySelectorAll('[data-download-key]')){
+  n.textContent=countLabel(n.getAttribute('data-download-key'));
+ }
+}
+function downloadStatus(message){
+ ui.downloads.textContent=message;
+}
+async function refreshDownloads(force){
+ if(!force&&downloadsUpdated&&Date.now()-downloadsUpdated<DOWNLOAD_CACHE_TTL){
+  downloadStatus('Pobrania: GitHub Releases · dane z '+dateTimeFmt.format(downloadsUpdated));
+  return;
+ }
+ downloadStatus('Wczytywanie liczników pobrań…');
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+ try{
+  const counts=new Map();
+  let page=1;
+  while(true){
+   const request=new URL(RELEASE_API);
+   request.searchParams.set('per_page','100');request.searchParams.set('page',String(page++));
+   const response=await fetch(request.href,{cache:'no-store',credentials:'omit',signal:controller.signal});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const releases=await response.json();
+   if(!Array.isArray(releases))throw new Error('Nieprawidłowa odpowiedź GitHub');
+   for(const release of releases){
+    if(!release||release.draft||!Array.isArray(release.assets))continue;
+    for(const asset of release.assets){
+     if(!asset)continue;
+     const key=downloadKey(asset.browser_download_url);
+     if(key&&validCount(asset.download_count))counts.set(key,asset.download_count);
+    }
+   }
+   if(releases.length<100)break;
+  }
+  downloadCounts=counts;downloadsUpdated=Date.now();
+  try{localStorage.setItem(DOWNLOAD_CACHE_KEY,JSON.stringify({updated:downloadsUpdated,entries:[...counts]}));}catch{/* brak pamięci lokalnej */}
+  downloadStatus('Pobrania: GitHub Releases · dane z '+dateTimeFmt.format(downloadsUpdated));
+ }catch{
+  downloadStatus(downloadsUpdated?'Pobrania: ostatnie dane z '+dateTimeFmt.format(downloadsUpdated)+' · GitHub niedostępny':'Liczniki pobrań niedostępne — spróbuj odświeżyć katalog.');
+ }finally{clearTimeout(timeout);updateDownloadLabels();}
+}
+function scrollToInstallation(){
+ if(!pendingAnchor)return;
+ pendingAnchor=false;
+ // Powtórz skok dopiero po wstawieniu kart, które przesuwają instrukcję w dół.
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#jak-zainstalowac')$('jak-zainstalowac').scrollIntoView({block:'start',behavior:'instant'});
+ }));
+}
+function dateValue(x){
+ const s=str(x), m=/^(\d{2})-(\d{2})-(\d{4})$/.exec(s);
+ if(m){const d=Date.UTC(+m[3],+m[2]-1,+m[1]);const check=new Date(d);return check.getUTCFullYear()===+m[3]&&check.getUTCMonth()===+m[2]-1&&check.getUTCDate()===+m[1]?d:NaN;}
+ return s ? Date.parse(s) : NaN;
+}
+function dateLabel(x){const t=dateValue(x);return Number.isFinite(t)?dateFmt.format(t):str(x)||'—';}
+function size(x){return typeof x==='number'&&Number.isFinite(x)&&x>=0?(x>=1e9?fmt.format(x/1e9)+' GB':x>=1e6?fmt.format(x/1e6)+' MB':x>=1e3?fmt.format(x/1e3)+' kB':fmt.format(x)+' B'):'—';}
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+function link(label,href,cls){const a=el('a',cls,label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;}
+function button(label,fn,cls='btn'){const b=el('button',cls,label);b.type='button';b.addEventListener('click',fn);return b;}
+function mark(){const m=el('span','mark');m.setAttribute('aria-hidden','true');for(let i=0;i<5;i++)m.append(el('i'));return m;}
+function detail(dl,name,value){if(!value)return; const d=el('div');d.append(el('dt','',name),el('dd','',value));dl.append(d);}
+function tell(message){ui.toast.textContent=message;ui.toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>ui.toast.hidden=true,3200);}
+async function copy(value){
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);}else{const t=el('textarea');t.value=value;t.style.cssText='position:fixed;left:-1000px;top:0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy');}tell('Skopiowano adres.');}
+ catch{window.prompt('Skopiuj adres:',value);}
+}
+function shareUrl(p){const u=new URL(PUBLIC_URL);u.searchParams.set('game',str(p.id)||slug(p.name));return u.href;}
+function matchesFocus(p){const f=normalize(focus);return !f||normalize(p.id)===f||slug(p.name)===slug(focus);}
+function card(p,openDetails){
+ const title=str(p.name)||'Paczka bez nazwy',a=el('article','game');
+ const cover=el('div','cover');const placeholder=el('div','fallback');placeholder.append(mark(),el('span','',title));cover.append(placeholder);
+ const coverURL=url(p.cover_url);
+ if(coverURL){const image=el('img');image.alt='Okładka gry '+title;image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';image.addEventListener('error',()=>image.remove());image.src=coverURL;cover.append(image);}
+ const body=el('div','content'),h=el('h3','game-title',title);body.append(h);
+ const byline=[str(p.author),str(p.locale)].filter(Boolean).join(' · ');
+ if(byline)body.append(el('p','byline',byline));
+ const facts=el('dl','facts');detail(facts,'Wersja paczki',str(p.version)||'—');detail(facts,'Rozmiar',size(p.file_size_bytes));detail(facts,'Data wydania',dateLabel(p.published_at));detail(facts,'GameReader od',str(p.min_app_version)||'—');
+ const key=downloadKey(p.download_url),downloadFact=el('div'),downloadValue=el('dd','',countLabel(key));
+ downloadValue.setAttribute('data-download-key',key);
+ downloadValue.title='Łączna liczba pobrań tego pliku z GitHub Releases, nie tylko przez tę stronę. — oznacza brak danych.';
+ downloadFact.append(el('dt','','Pobrania paczki'),downloadValue);facts.append(downloadFact);body.append(facts);
+ const actions=el('div','game-actions'),download=url(p.download_url);
+ if(download)actions.append(link('Pobierz paczkę ↓',download,'btn primary'));
+ else{const b=el('button','btn primary','Brak linku do paczki');b.disabled=true;actions.append(b);}
+ actions.append(button('Kopiuj link',()=>copy(shareUrl(p)),'btn ghost'));body.append(actions);
+ const details=el('details');details.open=openDetails;details.append(el('summary','','Szczegóły i wymagania'));
+ if(str(p.description))details.append(el('p','description',p.description));
+ const info=el('dl','details-list');detail(info,'Silnik TTS',str(p.tts_engine));detail(info,'Model głosowy',str(p.tts_voice));if(typeof p.has_preset==='boolean')detail(info,'Profil ustawień',p.has_preset?'Tak':'Nie');if(typeof p.has_plugin==='boolean')detail(info,'Plugin',p.has_plugin?'Tak':'Nie');detail(info,'Suma kontrolna',str(p.checksum));if(info.childElementCount)details.append(info);
+ const req=Array.isArray(p.requirements)?p.requirements.filter(r=>r&&typeof r==='object'):[];if(req.length){details.append(el('p','','Wymagania dodatkowe:'));const ul=el('ul','requirements');for(const r of req){const li=el('li');li.append(el('strong','',str(r.name)||'Wymaganie'));if(str(r.description))li.append(el('div','description',r.description));const u=url(r.url);if(u)li.append(link('Otwórz link ↗',u));ul.append(li);}details.append(ul);}
+ body.append(details);a.append(cover,body);return a;
+}
+function empty(title,description){const d=el('div','empty');d.append(el('h3','',title));if(description)d.append(el('p','',description));ui.list.replaceChildren(d);}
+function render(){
+ if(!loaded)return;
+ const q=normalize(ui.query.value.trim());
+ const items=packs.filter(p=>matchesFocus(p)&&(!q||normalize([p.name,p.author,p.locale,p.description,p.tts_engine,p.tts_voice].filter(Boolean).join(' ')).includes(q)));
+ const order=ui.sort.value;items.sort((a,b)=>{if(order==='new')return (dateValue(b.published_at)||0)-(dateValue(a.published_at)||0)||cmp.compare(a.name,b.name);if(order==='size')return (Number(b.file_size_bytes)||0)-(Number(a.file_size_bytes)||0)||cmp.compare(a.name,b.name);return (order==='za'?-1:1)*cmp.compare(a.name,b.name);});
+ ui.count.textContent='Wyświetlono '+items.length+' z '+packs.length+' paczek';
+ ui.all.hidden=!focus;
+ if(!items.length){empty(focus?'Nie znaleziono tej paczki':packs.length?'Brak wyników wyszukiwania':'Katalog jest pusty',focus?'Wybierz „Pokaż wszystkie gry”, aby wrócić do katalogu.':packs.length?'Zmień wyszukiwany tekst.':'Nowe paczki pojawią się po dodaniu do index.json.');return;}
+ const frag=document.createDocumentFragment();for(const p of items)frag.append(card(p,Boolean(focus)));ui.list.replaceChildren(frag);
+}
+function clearFocus(){focus='';const u=new URL(location.href);u.searchParams.delete('game');history.replaceState(null,'',u);ui.query.value='';render();}
+async function refresh(forceCounts=false){
+ if(ui.reload.disabled)return;
+ ui.reload.disabled=true;ui.list.setAttribute('aria-busy','true');ui.status.classList.remove('error');ui.status.textContent='Aktualizuję katalog…';
+ const counters=refreshDownloads(forceCounts);
+ const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
+ try{
+  const request=new URL(INDEX);request.searchParams.set('_',Date.now().toString());
+  const response=await fetch(request.href,{cache:'no-store',signal:controller.signal,credentials:'omit'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(!data||!Array.isArray(data.voice_packs))throw new Error('Brak tablicy voice_packs w index.json');
+  const valid=data.voice_packs.filter(p=>p&&typeof p==='object'&&!Array.isArray(p));
+  packs=valid;loaded=true;render();
+  const updated=dateValue(data.generated_at);
+  ui.status.textContent='Źródło: index.json na GitHubie'+(Number.isFinite(updated)?' · Indeks z '+dateTimeFmt.format(updated):'')+(valid.length!==data.voice_packs.length?' · Pominięto nieprawidłowe wpisy.':'');
+ }catch(e){ui.status.classList.add('error');ui.status.textContent='Nie udało się odczytać index.json. '+(e.name==='AbortError'?'Przekroczono czas oczekiwania.':e.message||'Błąd połączenia.')+(loaded?' Wyświetlam ostatnio wczytane dane.':'');if(!loaded){ui.count.textContent='Katalog niedostępny';empty('Nie można wczytać katalogu','Sprawdź połączenie z internetem i publiczny dostęp do pliku index.json. Następnie kliknij „Odśwież katalog”.');const d=ui.list.firstChild;d.append(link('Zobacz wydania na GitHubie ↗','https://github.com/dregov77/GameReader/releases','btn ghost'));}}
+ finally{clearTimeout(timeout);ui.list.setAttribute('aria-busy','false');scrollToInstallation();await counters;ui.reload.disabled=false;}
+}
+$('copy-repo').addEventListener('click',()=>copy(REPO));ui.query.addEventListener('input',render);ui.sort.addEventListener('change',render);ui.reload.addEventListener('click',()=>refresh(true));ui.all.addEventListener('click',clearFocus);
+window.addEventListener('popstate',()=>{focus=new URLSearchParams(location.search).get('game')||'';render();});
+window.addEventListener('hashchange',()=>{pendingAnchor=ui.list.getAttribute('aria-busy')==='true'&&location.hash==='#jak-zainstalowac';});
+readDownloadCache();
+refresh();
+</script>
+</body>
+</html>

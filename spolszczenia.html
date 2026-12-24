@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111a24">
+<meta name="description" content="Polskie spolszczenia gier Dregov77. Przeglądaj i pobieraj aktualne wydania bezpośrednio z GitHub Releases.">
+<title>Dregov77 • Spolszczenia gier</title>
+<style>
+:root{color-scheme:dark;--bg:#0e151d;--surface:#15212c;--panel:#192832;--line:#30404a;--text:#f2f4ef;--muted:#a9bac5;--accent:#d9ee95;--accent-text:#19240a;--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button,a,input,select,summary{outline-offset:4px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+[hidden]{display:none!important}
+.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#111b24}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:75px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.03em;font-size:21px}
+.brand:hover{text-decoration:none}
+.mark{width:37px;height:37px;border-radius:11px;background:var(--accent);color:var(--accent-text);display:flex;align-items:center;justify-content:center;gap:3px;box-shadow:0 4px 20px #d9ee9519}
+.mark i{width:3px;background:currentColor;border-radius:4px;height:11px}
+.mark i:nth-child(2){height:21px}.mark i:nth-child(3){height:15px}.mark i:nth-child(4){height:26px}.mark i:nth-child(5){height:12px}
+nav{display:flex;gap:23px;align-items:center;font-size:14px;color:var(--muted);font-weight:600}
+nav a:hover{color:var(--text)}
+.hero{padding:53px 0 42px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 95% 0%,#24382d 0,transparent 58%),linear-gradient(120deg,#17242e,#101a23 70%)}
+.herogrid{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:46px}
+.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:750;color:var(--accent);text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,63px);letter-spacing:-.065em;line-height:1.05;margin:0 0 17px;font-weight:780;max-width:780px}
+h1 span{color:var(--accent)}
+.lead{max-width:640px;margin:0;color:#c0ced4;font-size:17px}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:43px;line-height:1.3;border-radius:10px;padding:10px 15px;border:1px solid var(--line);background:#20313c;color:var(--text);font-weight:650;font-size:14px;text-decoration:none;transition:background .15s,transform .15s}
+.btn:hover{background:#304551;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:760}
+.btn.primary:hover{background:#efffc0}
+.btn.ghost{background:transparent}
+.repo{padding:24px;background:#111b24cc;border:1px solid #3c504b;border-radius:var(--radius);box-shadow:0 15px 40px #0002;min-width:0}
+.repo h2{margin:0 0 7px;font-size:19px;letter-spacing:-.03em}
+.repo p{margin:0;color:var(--muted);font-size:14px}
+.repo-line{display:flex;gap:8px;margin:16px 0 10px}
+.repo-line input{width:0;flex:1;min-width:0;background:#0b141c;color:#c6d6cc;border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.4 ui-monospace,Consolas,monospace}
+.repo a{font-size:13px;color:var(--accent)}
+main{padding:40px 0 60px;min-height:55vh}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.042em;line-height:1.25;margin:0}
+.heading p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.search{display:flex;align-items:center;gap:9px;min-width:180px;flex:1;position:relative}
+.search input,select{height:45px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:var(--surface)}
+.search input{width:100%;padding-left:39px}
+.search:before{content:"";position:absolute;left:15px;width:11px;height:11px;border:2px solid var(--muted);border-radius:50%;pointer-events:none}
+.search:after{content:"";position:absolute;width:7px;height:2px;background:var(--muted);transform:rotate(45deg);left:27px;top:29px;pointer-events:none}
+select{max-width:100%;cursor:pointer}
+.status{color:var(--muted);font-size:13px;margin:0 0 18px;min-height:21px}
+.status.error{color:#ffd0c0}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
+.game{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-width:0;box-shadow:0 12px 25px #0002}
+.cover{height:184px;position:relative;background:linear-gradient(140deg,#2c404a,#16242e 60%,#263528);overflow:hidden;display:grid;place-items:center}
+.cover img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#101a23}
+.cover .fallback{color:#d5e6db;max-width:80%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.01em}
+.cover .fallback .mark{width:46px;height:46px;color:#d9ee95;background:#11201e;box-shadow:none}
+.content{padding:19px;min-width:0}
+.game-title{font-size:23px;line-height:1.15;letter-spacing:-.035em;margin:0 0 5px;overflow-wrap:anywhere}
+.byline{font-size:13px;color:var(--muted);margin:0 0 16px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 14px}
+.facts div{min-width:0}
+dt{font-size:11px;color:var(--muted);margin:0}
+dd{font-size:14px;font-weight:650;margin:1px 0 0;overflow-wrap:anywhere}
+.game-actions{display:flex;gap:7px;flex-wrap:wrap}
+.game-actions .primary{flex:1}
+details{margin-top:14px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--text);padding:6px 0}
+.description{white-space:pre-wrap;margin:8px 0}
+.details-list{margin:9px 0 0}
+.details-list div{margin:7px 0}
+.details-list dt{font-size:12px}
+.details-list dd{font-size:13px;word-break:break-word}
+.requirements{padding:0 0 0 17px}
+.requirements li{margin:7px 0}
+.requirements a{color:var(--accent);text-decoration:underline}
+.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:var(--radius);padding:35px;text-align:center;color:var(--muted)}
+.empty h3{margin:0;color:var(--text);font-size:19px}
+.empty p{margin:9px 0 0}
+.help{margin-top:53px;border-top:1px solid var(--line);padding-top:27px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:19px}
+.step{padding:17px 18px;border-left:2px solid #536e59;background:#14212a;border-radius:0 12px 12px 0}
+.step b{display:block;color:var(--accent);font-size:14px;margin-bottom:4px}
+.step p{color:var(--muted);margin:0;font-size:14px}
+.step a{text-decoration:underline}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:22px 0 27px}
+.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.foot a{color:var(--text)}
+.toast{position:fixed;z-index:5;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-text);font-size:14px;font-weight:700;padding:12px 18px;box-shadow:0 8px 25px #0005;border-radius:12px;max-width:calc(100% - 32px);width:max-content}
+@media(max-width:780px){.herogrid{grid-template-columns:1fr;gap:25px}.hero{padding:36px 0 30px}.steps{grid-template-columns:1fr;gap:10px}.top{min-height:67px}nav{gap:12px}.wrap{width:min(100% - 32px,1180px)}.repo{padding:18px}.heading{align-items:flex-start}}
+@media(max-width:450px){nav a:first-child{display:none}.brand{font-size:18px;gap:7px}.brand .mark{width:32px;height:32px}.tools select{flex:1}.tools .btn{flex:1}.search{flex-basis:100%}.repo-line{flex-wrap:wrap}.repo-line input{flex-basis:100%;width:100%}.repo-line button{width:100%}.heading{flex-wrap:wrap}}
+nav a[aria-current="page"]{color:var(--accent)}
+@media(max-width:530px){.top{flex-wrap:wrap;gap:7px;padding:12px 0}.top nav{width:100%;justify-content:space-between;gap:8px}nav a:first-child{display:inline}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.release{padding:0}
+.release-content{padding:21px;min-width:0}
+.release .cover{height:184px}
+.release h3{margin:0 0 7px;font-size:23px}
+.release-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.release-tag{font-size:12px;color:var(--accent);border:1px solid #536e59;background:#1f332b;padding:3px 8px;border-radius:6px;overflow-wrap:anywhere;max-width:100%}
+.release .facts{margin-top:14px}
+.release .facts div{min-width:0}
+.assets{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.asset{border:1px solid var(--line);border-radius:11px;padding:13px;background:#111b24;min-width:0}
+.asset-name{font-size:13px;color:var(--text);font-weight:650;margin:0 0 4px;overflow-wrap:anywhere}
+.asset-info{font-size:12px;color:var(--muted);margin:0 0 10px}
+.asset a{width:100%}
+.asset .digest{font-size:11px;margin:6px 0 0;overflow-wrap:anywhere}
+.release .game-actions .btn{flex:1}
+.release-body{white-space:pre-wrap;overflow-wrap:anywhere;max-height:350px;overflow:auto;line-height:1.55;padding:5px 0}
+.release-source{margin-top:7px;display:inline-block;color:var(--accent)}
+.release-empty{font-size:13px;color:var(--muted)}
+nav a[aria-current="page"]{color:var(--accent)}
+@media(max-width:530px){.top{flex-wrap:wrap;gap:7px;padding:12px 0}.top nav{width:100%;justify-content:space-between;gap:8px}nav a:first-child{display:inline}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="index.html" aria-label="Dregov77 – strona główna"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Dregov77</a>
+<nav aria-label="Menu"><a href="index.html">Lektory</a><a href="spolszczenia.html" aria-current="page">Spolszczenia</a><a href="index.html#jak-zainstalowac">Instalacja</a><a href="https://github.com/dregov77/Spolszczenia-Gier" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+</div></header>
+<section class="hero"><div class="wrap herogrid">
+<div><p class="eyebrow">Spolszczenia gier Dregov77</p><h1>Graj <span>po polsku.</span></h1>
+<p class="lead">Pobierz polskie wersje językowe gier. Wszystkie wydania i pliki pochodzą bezpośrednio z repozytorium Dregov77 na GitHubie.</p>
+<div class="actions"><a class="btn primary" href="#katalog">Przeglądaj spolszczenia ↓</a><a class="btn ghost" href="index.html">Katalog lektorów</a></div>
+</div>
+<aside class="repo"><h2>Oryginalne wydania na GitHubie</h2><p>Każdy instalator lub archiwum pobierasz z oryginalnego wydania. Sprawdź instrukcję i wymagania przed instalacją.</p><div class="actions"><a class="btn ghost" href="https://github.com/dregov77/Spolszczenia-Gier/releases" target="_blank" rel="noopener noreferrer">Zobacz wszystkie wydania ↗</a></div></aside>
+</div></section>
+<main class="wrap">
+<section id="katalog" aria-labelledby="catalog-title">
+<div class="heading"><div><h2 id="catalog-title">Katalog spolszczeń</h2><p id="count">Wczytywanie katalogu…</p></div><button id="all" type="button" class="btn ghost" hidden>Pokaż wszystkie wydania</button></div>
+<div class="tools"><label class="search"><input id="query" type="search" aria-label="Szukaj spolszczenia" placeholder="Szukaj gry lub pliku…" autocomplete="off"></label>
+<select id="sort" aria-label="Sortowanie"><option value="new">Najnowsze wydania</option><option value="az">Nazwa A–Z</option><option value="popular">Najwięcej pobrań</option></select>
+<button id="reload" type="button" class="btn ghost">Odśwież katalog</button></div>
+<p class="status" id="status" role="status" aria-live="polite">Łączenie z repozytorium GitHub…</p>
+<div id="list" class="list" aria-busy="true"><div class="empty"><h3>Wczytywanie spolszczeń…</h3></div></div>
+<noscript><p>Włącz JavaScript, aby odczytać bieżący katalog, lub <a href="https://github.com/dregov77/Spolszczenia-Gier/releases">przejdź do wydań na GitHubie</a>.</p></noscript>
+</section>
+</main>
+<footer><div class="wrap foot"><span>Dregov77 · Spolszczenia gier</span><span><a href="index.html">Lektory</a> · <a href="https://github.com/dregov77/Spolszczenia-Gier" target="_blank" rel="noopener noreferrer">Repozytorium GitHub ↗</a></span></div></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+const REPO='https://github.com/dregov77/Spolszczenia-Gier';
+const RELEASES=REPO+'/releases';
+const API='https://api.github.com/repos/dregov77/Spolszczenia-Gier/releases';
+const PUBLIC_URL='https://dregov77.github.io/spolszczenia.html';
+const CACHE_KEY='dregov77-spolszczenia-releases-v2';
+const COVER_TREE='https://api.github.com/repos/dregov77/Spolszczenia-Gier/git/trees/main?recursive=1';
+const TRANSLATION_RAW='https://raw.githubusercontent.com/dregov77/Spolszczenia-Gier/main/';
+const VOICE_INDEX='https://raw.githubusercontent.com/dregov77/GameReader/main/index.json';
+// Verified existing cover; fallback only for this exact game (including Roman numeral spelling).
+const KONA_COVER='https://raw.githubusercontent.com/dregov77/GameReader/main/Kona%20II%20Brume/cover.jpg';
+const CACHE_TTL=2*60*1000;
+const $=id=>document.getElementById(id);
+const ui={list:$('list'),query:$('query'),sort:$('sort'),status:$('status'),count:$('count'),reload:$('reload'),all:$('all'),toast:$('toast')};
+const str=x=>typeof x==='string'?x.trim():'';
+const nfmt=new Intl.NumberFormat('pl-PL',{maximumFractionDigits:1});
+const dtfmt=new Intl.DateTimeFormat('pl-PL',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Europe/Warsaw'});
+const timefmt=new Intl.DateTimeFormat('pl-PL',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Warsaw'});
+const cmp=new Intl.Collator('pl',{numeric:true,sensitivity:'base'});
+let releases=[],loaded=false,updated=0,focus=new URLSearchParams(location.search).get('release')||'',toastTimer;
+function norm(x){return String(x??'').toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/\p{Diacritic}/gu,'');}
+function slug(x){return norm(x).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function link(label,href,cls){const a=el('a',cls,label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;}
+function button(label,fn,cls='btn'){const b=el('button',cls,label);b.type='button';b.addEventListener('click',fn);return b;}
+function safeGitHubURL(value,kind){
+ try{const u=new URL(value);const prefix='/dregov77/spolszczenia-gier/releases/'+(kind==='asset'?'download/':'tag/');return u.protocol==='https:'&&u.hostname.toLowerCase()==='github.com'&&!u.username&&!u.password&&!u.port&&u.pathname.toLowerCase().startsWith(prefix)?u.href:'';}catch{return '';}
+}
+function size(n){return Number.isFinite(n)&&n>=0?(n>=1e9?nfmt.format(n/1e9)+' GB':n>=1e6?nfmt.format(n/1e6)+' MB':n>=1e3?nfmt.format(n/1e3)+' kB':nfmt.format(n)+' B'):'—';}
+function date(x){const t=Date.parse(x);return Number.isFinite(t)?dtfmt.format(t):'—';}
+function total(r){return r.assets.reduce((s,a)=>s+(Number.isFinite(a.download_count)&&a.download_count>=0?a.download_count:0),0);}
+function validCover(value){
+ try{const u=new URL(value);const p=u.pathname.toLowerCase();return u.protocol==='https:'&&u.hostname.toLowerCase()==='raw.githubusercontent.com'&&!u.username&&!u.password&&!u.port&&(p.startsWith('/dregov77/gamereader/')||p.startsWith('/dregov77/spolszczenia-gier/'))&&/\.(?:jpe?g|png|webp)$/i.test(u.pathname)?u.href:'';}catch{return '';}
+}
+function titleKey(x){
+ const romans={i:'1',ii:'2',iii:'3',iv:'4',v:'5',vi:'6',vii:'7',viii:'8',ix:'9',x:'10',xi:'11',xii:'12',xiii:'13',xiv:'14',xv:'15'};
+ let s=norm(x).replace(/\b(?:v(?:er(?:sion|sja)?)?\s*)?\d+(?:[._-]\d+)+\b/g,' ').replace(/\b(?:spolszczenie|spolszczenia|polski|polskie|lektor|polish|translation|napisy|dubbing|installer|instalator|pl)\b/g,' ');
+ return s.split(/[^a-z0-9]+/).filter(Boolean).map(w=>romans[w]||w).join('-');
+}
+function candidatesFromTree(data){
+ if(!data||!Array.isArray(data.tree))return [];
+ const out=[];
+ for(const item of data.tree){
+  if(!item||item.type!=='blob'||typeof item.path!=='string')continue;
+  const parts=item.path.split('/'),file=parts.pop();
+  if(!/\.(?:jpe?g|png|webp)$/i.test(file)||parts.some(p=>!p||p==='.'||p==='..'))continue;
+  const stem=file.replace(/\.[^.]+$/,'');let key='';
+  if(/^(cover|okladka|okładka)$/i.test(stem)){
+   // <game>/cover.jpg or <game>/images/cover.jpg
+   const parent=parts.filter(p=>!['images','image','img','covers','okladki','okładki','assets','grafika'].includes(norm(p)));
+   key=titleKey(parent.at(-1)||'');
+  }else if(parts.some(p=>['covers','okladki'].includes(norm(p)))){
+   key=titleKey(stem.replace(/[-_ ](?:cover|okladka|okładka)$/i,''));
+  }else if(/[-_ ](?:cover|okladka|okładka)$/i.test(stem)){
+   key=titleKey(stem.replace(/[-_ ](?:cover|okladka|okładka)$/i,''));
+  }
+  if(key){const u=validCover(TRANSLATION_RAW+item.path.split('/').map(encodeURIComponent).join('/'));if(u)out.push({key,url:u});}
+ }
+ return out;
+}
+function candidatesFromVoice(data){
+ if(!data||!Array.isArray(data.voice_packs))return [];
+ return data.voice_packs.flatMap(p=>{const key=titleKey(p?.name),u=validCover(p?.cover_url);return key&&u?[{key,url:u}]:[];});
+}
+function matchingCovers(r,candidates,exactOnly=false){
+ const keys=[...new Set([titleKey(r.name),titleKey(r.tag_name)].filter(Boolean))];
+ const same=candidates.filter(c=>keys.includes(c.key)).map(c=>c.url);
+ if(same.length)return [...new Set(same)];
+ if(exactOnly)return [];
+ // Allow a unique longer subtitle, but never a different numbered sequel.
+ const possible=candidates.filter(c=>keys.some(k=>{
+   const short=k.length<c.key.length?k:c.key,long=k.length<c.key.length?c.key:k;
+   const tokens=short.split('-');if(tokens.length<2||!long.startsWith(short+'-'))return false;
+   return !/^\d+(?:-|$)/.test(long.slice(short.length+1));
+ })).map(c=>c.url);
+ const unique=[...new Set(possible)];return unique.length===1?unique:[];
+}
+function chooseCovers(r,tree,voice){
+ const out=[...matchingCovers(r,tree,true),...matchingCovers(r,voice,true),...matchingCovers(r,tree),...matchingCovers(r,voice)];
+ if([titleKey(r.name),titleKey(r.tag_name)].some(k=>k==='kona-2'||k==='kona-2-brume'))out.push(KONA_COVER);
+ return [...new Set(out.filter(Boolean))];
+}
+async function optionalJSON(address){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+ try{
+  const res=await fetch(address,{cache:'no-store',credentials:'omit',signal:controller.signal});
+  return res.ok?await res.json():null;
+ }catch{return null;}finally{clearTimeout(timer);}
+}
+async function addCovers(rows){
+ if(!rows.length)return rows;
+ const [tree,voice]=await Promise.all([optionalJSON(COVER_TREE),optionalJSON(VOICE_INDEX+'?_='+Date.now())]);
+ const dedicated=candidatesFromTree(tree),voiceCovers=candidatesFromVoice(voice);
+ return rows.map(r=>({...r,cover_urls:chooseCovers(r,dedicated,voiceCovers)}));
+}
+function sanitize(rows){
+ return rows.filter(r=>r&&typeof r==='object'&&!r.draft&&str(r.tag_name)).map(r=>({
+  id:r.id,tag_name:str(r.tag_name),name:str(r.name)||str(r.tag_name),body:str(r.body),prerelease:r.prerelease===true,
+  published_at:str(r.published_at),html_url:safeGitHubURL(r.html_url,'release'),cover_urls:Array.isArray(r.cover_urls)?r.cover_urls.map(validCover).filter(Boolean):[],
+  assets:(Array.isArray(r.assets)?r.assets:[]).filter(a=>a&&typeof a==='object'&&a.state!=='new'&&safeGitHubURL(a.browser_download_url,'asset')).map(a=>({
+   id:a.id,name:str(a.name)||'Plik',label:str(a.label),size:a.size,download_count:a.download_count,
+   updated_at:str(a.updated_at),digest:str(a.digest),browser_download_url:safeGitHubURL(a.browser_download_url,'asset')
+  }))
+ }));
+}
+function detail(dl,name,value){const d=el('div');d.append(el('dt','',name),el('dd','',value));dl.append(d);}
+function tell(message){ui.toast.textContent=message;ui.toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>ui.toast.hidden=true,3200);}
+async function copy(value){
+ try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);else{const t=el('textarea');t.value=value;t.style.cssText='position:fixed;left:-1000px;top:0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('copy');}tell('Skopiowano adres.');}
+ catch{window.prompt('Skopiuj adres:',value);}
+}
+function releaseLink(r){return r.html_url||RELEASES;}
+function shareUrl(r){const u=new URL(PUBLIC_URL);u.searchParams.set('release',r.tag_name);return u.href;}
+function matches(r){return !focus||norm(r.tag_name)===norm(focus)||String(r.id)===focus||slug(r.name)===slug(focus);}
+function asset(a){
+ const div=el('div','asset');div.append(el('p','asset-name',a.label||a.name));
+ if(a.label&&a.label!==a.name)div.append(el('p','asset-info',a.name));
+ const bits=[size(a.size)];if(Number.isFinite(a.download_count)&&a.download_count>=0)bits.push('Pobrania: '+nfmt.format(a.download_count));if(a.updated_at)bits.push('Plik z '+date(a.updated_at));
+ div.append(el('p','asset-info',bits.join(' · ')));
+ div.append(link('Pobierz plik ↓',a.browser_download_url,'btn primary'));
+ if(a.digest){const d=el('details','digest');d.append(el('summary','','Suma kontrolna'),el('p','',a.digest));div.append(d);}
+ return div;
+}
+function makeCover(r){
+ const cover=el('div','cover');const placeholder=el('div','fallback');const mark=el('span','mark');mark.setAttribute('aria-hidden','true');for(let i=0;i<5;i++)mark.append(el('i'));placeholder.append(mark,el('span','',r.name));cover.append(placeholder);
+ const candidates=(Array.isArray(r.cover_urls)?r.cover_urls:[]).map(validCover).filter(Boolean);
+ if(candidates.length){
+  const image=el('img');image.alt='Okładka gry '+r.name;image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';let next=0;
+  function tryNext(){if(next>=candidates.length){image.remove();return;}image.src=candidates[next++];}
+  image.addEventListener('error',tryNext);cover.append(image);tryNext();
+ }
+ return cover;
+}
+function card(r){
+ const card=el('article','game release');card.append(makeCover(r));const a=el('div','release-content');const header=el('div','release-header');header.append(el('h3','game-title',r.name),el('span','release-tag',r.prerelease?'Przedpremierowe':r.tag_name));
+ a.append(header);
+ const facts=el('dl','facts');detail(facts,'Data wydania',date(r.published_at));detail(facts,'Pobrania plików',r.assets.length&&r.assets.some(a=>Number.isFinite(a.download_count))?nfmt.format(total(r)):'—');a.append(facts);
+ const files=el('div','assets');for(const file of r.assets)files.append(asset(file));if(!r.assets.length)files.append(el('p','release-empty','Wydanie nie zawiera osobnych plików do pobrania. Szczegóły znajdziesz na GitHubie.'));a.append(files);
+ const actions=el('div','game-actions');actions.append(link('Wydanie na GitHubie ↗',releaseLink(r),'btn ghost'),button('Kopiuj link',()=>copy(shareUrl(r)),'btn ghost'));a.append(actions);
+ if(r.body){const details=el('details');details.open=Boolean(focus);details.append(el('summary','','Opis i instrukcja instalacji'),el('div','release-body',r.body),link('Pełny opis na GitHubie ↗',releaseLink(r),'release-source'));a.append(details);}
+ card.append(a);return card;
+}
+function empty(title,desc,withLink=false){const d=el('div','empty');d.append(el('h3','',title),el('p','',desc));if(withLink)d.append(link('Otwórz wydania na GitHubie ↗',RELEASES,'btn ghost'));ui.list.replaceChildren(d);}
+function render(){
+ if(!loaded)return;
+ const q=norm(ui.query.value.trim());
+ const items=releases.filter(r=>matches(r)&&(!q||norm([r.name,r.tag_name,r.body,...r.assets.map(a=>a.name)].join(' ')).includes(q)));
+ const order=ui.sort.value;items.sort((a,b)=>{if(order==='popular')return total(b)-total(a)||cmp.compare(a.name,b.name);if(order==='az')return cmp.compare(a.name,b.name);return (Date.parse(b.published_at)||0)-(Date.parse(a.published_at)||0)||cmp.compare(a.name,b.name);});
+ ui.count.textContent='Wyświetlono '+items.length+' z '+releases.length+' wydań';ui.all.hidden=!focus;
+ if(!items.length){empty(focus?'Nie znaleziono tego wydania':releases.length?'Brak wyników':'Brak opublikowanych wydań',focus?'Wybierz „Pokaż wszystkie wydania”.':releases.length?'Zmień wyszukiwany tekst.':'Nowe spolszczenia pojawią się po opublikowaniu wydania w GitHub Releases.');return;}
+ const frag=document.createDocumentFragment();for(const r of items)frag.append(card(r));ui.list.replaceChildren(frag);
+}
+function getCache(){try{const c=JSON.parse(localStorage.getItem(CACHE_KEY));return c&&Number.isFinite(c.updated)&&Array.isArray(c.releases)?c:null;}catch{return null;}}
+function putCache(){try{localStorage.setItem(CACHE_KEY,JSON.stringify({updated,releases}));}catch{/* brak miejsca lub niedostępne preferences */}}
+function status(label){ui.status.textContent=label+(updated?' · Dane z '+timefmt.format(updated):'');}
+function clearFocus(){focus='';const u=new URL(location.href);u.searchParams.delete('release');history.replaceState(null,'',u);ui.query.value='';render();}
+async function refresh(force=false){
+ if(ui.reload.disabled)return;
+ ui.reload.disabled=true;ui.list.setAttribute('aria-busy','true');ui.status.classList.remove('error');
+ try{
+  if(!loaded){const c=getCache();if(c){releases=sanitize(c.releases);updated=c.updated;loaded=true;render();}}
+  if(!force&&loaded&&Date.now()-updated<CACHE_TTL){status('Źródło: GitHub Releases (pamięć podręczna)');return;}
+  status('Aktualizuję katalog…');
+  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),30000);
+  try{
+   const rows=[],seen=new Set();let page=1;
+   while(true){
+    const u=new URL(API);u.searchParams.set('per_page','100');u.searchParams.set('page',String(page));const res=await fetch(u.href,{cache:'no-store',credentials:'omit',signal:controller.signal,headers:{Accept:'application/vnd.github+json'}});
+    if(!res.ok){const remaining=res.headers.get('x-ratelimit-remaining');throw new Error((res.status===429||res.status===403&&remaining==='0')?'Osiągnięto limit zapytań GitHub. Spróbuj później.':'HTTP '+res.status);}
+    const batch=await res.json();if(!Array.isArray(batch))throw new Error('Nieprawidłowa odpowiedź GitHub.');
+    for(const r of batch){if(!r||typeof r!=='object')continue;const key=r.id??r.tag_name;if(!seen.has(key)){seen.add(key);rows.push(r);}}
+    if(batch.length<100)break;
+    // GitHub zwraca maksymalnie 100 wydań na stronę; pobierz kolejne strony.
+    if(++page>100)throw new Error('Przekroczono limit 10 000 wydań.');
+   }
+   const previous=new Map(releases.map(r=>[r.tag_name,r.cover_urls||[]]));
+   const enriched=await addCovers(sanitize(rows));
+   // Preserve the last successful cover URLs if an optional source is temporarily unavailable.
+   releases=enriched.map(r=>({...r,cover_urls:[...new Set([...r.cover_urls,...(previous.get(r.tag_name)||[])])]}));
+   updated=Date.now();loaded=true;putCache();render();status('Źródło: GitHub Releases');
+  }finally{clearTimeout(timeout);}
+ }catch(e){ui.status.classList.add('error');status('Nie udało się odczytać wydań. '+(e.name==='AbortError'?'Przekroczono czas oczekiwania.':e.message||'Błąd połączenia.')+(loaded?' Wyświetlam ostatnio pobrane dane.':''));if(!loaded){ui.count.textContent='Katalog niedostępny';empty('Nie można wczytać spolszczeń','Sprawdź połączenie z internetem i publiczny dostęp do repozytorium. Możesz również przejść bezpośrednio do wydań na GitHubie.',true);}}
+ finally{ui.reload.disabled=false;ui.list.setAttribute('aria-busy','false');}
+}
+ui.query.addEventListener('input',render);ui.sort.addEventListener('change',render);ui.reload.addEventListener('click',()=>refresh(true));ui.all.addEventListener('click',clearFocus);
+window.addEventListener('popstate',()=>{focus=new URLSearchParams(location.search).get('release')||'';render();});
+refresh();
+</script>
+</body>
+</html>

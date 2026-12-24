@@ -82,6 +82,10 @@ dt{font-size:11px;color:var(--muted);margin:0}
 dd{font-size:14px;font-weight:650;margin:1px 0 0;overflow-wrap:anywhere}
 .game-actions{display:flex;gap:7px;flex-wrap:wrap}
 .game-actions .primary{flex:1}
+.game-repo{margin-top:13px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#111b24;display:grid;gap:8px;min-width:0}
+.game-repo-label{margin:0;font-size:13px;font-weight:700;color:var(--text);line-height:1.35}
+.game-repo-address{display:block;color:#c6d6cc;font:12px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;word-break:break-word;user-select:all}
+.game-repo .btn{width:100%;min-height:37px;font-size:13px;padding:8px 10px}
 details{margin-top:14px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--text);padding:6px 0}
 .description{white-space:pre-wrap;margin:8px 0}
@@ -312,6 +316,9 @@ function card(p,openDetails){
  if(download)actions.append(link('Pobierz paczkę ↓',download,'btn primary'));
  else{const b=el('button','btn primary','Brak linku do paczki');b.disabled=true;actions.append(b);}
  actions.append(button('Kopiuj link',()=>copy(shareUrl(p)),'btn ghost'));body.append(actions);
+ const repo=el('div','game-repo');
+ repo.append(el('p','game-repo-label','Dodaj repozytorium w GameReaderze'),el('code','game-repo-address',REPO),button('Kopiuj adres repozytorium',()=>copy(REPO),'btn ghost'));
+ body.append(repo);
  const details=el('details');details.open=openDetails;details.append(el('summary','','Szczegóły i wymagania'));
  if(str(p.description))details.append(el('p','description',p.description));
  const info=el('dl','details-list');detail(info,'Silnik TTS',str(p.tts_engine));detail(info,'Model głosowy',str(p.tts_voice));if(typeof p.has_preset==='boolean')detail(info,'Profil ustawień',p.has_preset?'Tak':'Nie');if(typeof p.has_plugin==='boolean')detail(info,'Plugin',p.has_plugin?'Tak':'Nie');detail(info,'Suma kontrolna',str(p.checksum));if(info.childElementCount)details.append(info);

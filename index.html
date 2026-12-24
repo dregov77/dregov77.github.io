@@ -66,6 +66,8 @@ select{max-width:100%;cursor:pointer}
 @media(max-width:530px){#download-status{min-height:42px}}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
 .game{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-width:0;box-shadow:0 12px 25px #0002}
+.game{scroll-margin-top:16px}
+.game:target{outline:2px solid var(--accent);outline-offset:3px}
 .cover{height:184px;position:relative;background:linear-gradient(140deg,#2c404a,#16242e 60%,#263528);overflow:hidden;display:grid;place-items:center}
 .cover img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#101a23}
 .cover .fallback{color:#d5e6db;max-width:80%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.01em}
@@ -249,10 +251,29 @@ async function copy(value){
  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);}else{const t=el('textarea');t.value=value;t.style.cssText='position:fixed;left:-1000px;top:0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy');}tell('Skopiowano adres.');}
  catch{window.prompt('Skopiuj adres:',value);}
 }
-function shareUrl(p){const u=new URL(PUBLIC_URL);u.searchParams.set('game',str(p.id)||slug(p.name));return u.href;}
+// Bezpośrednie linki do kart działają również po asynchronicznym wczytaniu katalogu.
+function sharedCardId(){
+ try{const id=decodeURIComponent((location.hash||'').slice(1));return id.startsWith('lektor-')?id:'';}catch{return '';}
+}
+let pendingShare=Boolean(sharedCardId()||focus);
+function scrollToSharedCard(){
+ if(!pendingShare)return;
+ const id=sharedCardId(),hash=location.hash,requestedFocus=focus;
+ const find=()=>id?document.getElementById(id):requestedFocus?ui.list.firstChild:null;
+ const target=find();
+ if(!target||!target.id||!target.id.startsWith('lektor-'))return;
+ pendingShare=false;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash!==hash||focus!==requestedFocus)return;
+  const current=find();
+  if(current&&current.id&&current.id.startsWith('lektor-'))current.scrollIntoView({block:'start',behavior:'auto'});
+ }));
+}
+function cardId(p){return 'lektor-'+(str(p.id)||slug(p.name));}
+function shareUrl(p){const u=new URL(PUBLIC_URL);u.hash=encodeURIComponent(cardId(p));return u.href;}
 function matchesFocus(p){const f=normalize(focus);return !f||normalize(p.id)===f||slug(p.name)===slug(focus);}
 function card(p,openDetails){
- const title=str(p.name)||'Paczka bez nazwy',a=el('article','game');
+ const title=str(p.name)||'Paczka bez nazwy',a=el('article','game');a.id=cardId(p);
  const cover=el('div','cover');const placeholder=el('div','fallback');placeholder.append(mark(),el('span','',title));cover.append(placeholder);
  const coverURL=url(p.cover_url);
  if(coverURL){const image=el('img');image.alt='Okładka gry '+title;image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';image.addEventListener('error',()=>image.remove());image.src=coverURL;cover.append(image);}
@@ -283,9 +304,9 @@ function render(){
  ui.count.textContent='Wyświetlono '+items.length+' z '+packs.length+' paczek';
  ui.all.hidden=!focus;
  if(!items.length){empty(focus?'Nie znaleziono tej paczki':packs.length?'Brak wyników wyszukiwania':'Katalog jest pusty',focus?'Wybierz „Pokaż wszystkie gry”, aby wrócić do katalogu.':packs.length?'Zmień wyszukiwany tekst.':'Nowe paczki pojawią się po dodaniu do index.json.');return;}
- const frag=document.createDocumentFragment();for(const p of items)frag.append(card(p,Boolean(focus)));ui.list.replaceChildren(frag);
+ const frag=document.createDocumentFragment();for(const p of items)frag.append(card(p,Boolean(focus)||cardId(p)===sharedCardId()));ui.list.replaceChildren(frag);
 }
-function clearFocus(){focus='';const u=new URL(location.href);u.searchParams.delete('game');history.replaceState(null,'',u);ui.query.value='';render();}
+function clearFocus(){focus='';pendingShare=false;const u=new URL(location.href);u.searchParams.delete('game');history.replaceState(null,'',u);ui.query.value='';render();}
 async function refresh(forceCounts=false){
  if(ui.reload.disabled)return;
  ui.reload.disabled=true;ui.list.setAttribute('aria-busy','true');ui.status.classList.remove('error');ui.status.textContent='Aktualizuję katalog…';
@@ -302,11 +323,14 @@ async function refresh(forceCounts=false){
   const updated=dateValue(data.generated_at);
   ui.status.textContent='Źródło: index.json na GitHubie'+(Number.isFinite(updated)?' · Indeks z '+dateTimeFmt.format(updated):'')+(valid.length!==data.voice_packs.length?' · Pominięto nieprawidłowe wpisy.':'');
  }catch(e){ui.status.classList.add('error');ui.status.textContent='Nie udało się odczytać index.json. '+(e.name==='AbortError'?'Przekroczono czas oczekiwania.':e.message||'Błąd połączenia.')+(loaded?' Wyświetlam ostatnio wczytane dane.':'');if(!loaded){ui.count.textContent='Katalog niedostępny';empty('Nie można wczytać katalogu','Sprawdź połączenie z internetem i publiczny dostęp do pliku index.json. Następnie kliknij „Odśwież katalog”.');const d=ui.list.firstChild;d.append(link('Zobacz wydania na GitHubie ↗','https://github.com/dregov77/GameReader/releases','btn ghost'));}}
- finally{clearTimeout(timeout);ui.list.setAttribute('aria-busy','false');scrollToInstallation();await counters;ui.reload.disabled=false;}
+ finally{clearTimeout(timeout);ui.list.setAttribute('aria-busy','false');scrollToInstallation();if(location.hash!=='#jak-zainstalowac')scrollToSharedCard();await counters;ui.reload.disabled=false;}
 }
 $('copy-repo').addEventListener('click',()=>copy(REPO));ui.query.addEventListener('input',render);ui.sort.addEventListener('change',render);ui.reload.addEventListener('click',()=>refresh(true));ui.all.addEventListener('click',clearFocus);
-window.addEventListener('popstate',()=>{focus=new URLSearchParams(location.search).get('game')||'';render();});
-window.addEventListener('hashchange',()=>{pendingAnchor=ui.list.getAttribute('aria-busy')==='true'&&location.hash==='#jak-zainstalowac';});
+window.addEventListener('popstate',()=>{focus=new URLSearchParams(location.search).get('game')||'';pendingShare=Boolean(sharedCardId()||focus);render();if(ui.list.getAttribute('aria-busy')!=='true'&&location.hash!=='#jak-zainstalowac')scrollToSharedCard();});
+window.addEventListener('hashchange',()=>{pendingAnchor=ui.list.getAttribute('aria-busy')==='true'&&location.hash==='#jak-zainstalowac';
+ if(location.hash==='#jak-zainstalowac'){pendingShare=false;return;}
+ pendingShare=Boolean(sharedCardId());if(ui.list.getAttribute('aria-busy')!=='true')scrollToSharedCard();
+});
 readDownloadCache();
 refresh();
 </script>

@@ -64,7 +64,8 @@ select{max-width:100%;cursor:pointer}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
 .game{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-width:0;box-shadow:0 12px 25px #0002}
 .game{scroll-margin-top:16px}
-.game:target{outline:2px solid var(--accent);outline-offset:3px}
+.game.shared-target{outline:4px solid var(--accent);outline-offset:3px;box-shadow:0 12px 25px #0002,0 0 0 7px #d9ee9522}
+#shared-scroll-space{height:0;pointer-events:none;overflow-anchor:none}
 .cover{height:184px;position:relative;background:linear-gradient(140deg,#2c404a,#16242e 60%,#263528);overflow:hidden;display:grid;place-items:center}
 .cover img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#101a23}
 .cover .fallback{color:#d5e6db;max-width:80%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.01em}
@@ -153,6 +154,7 @@ nav a[aria-current="page"]{color:var(--accent)}
 </section>
 </main>
 <footer><div class="wrap foot"><span>Dregov77 · Spolszczenia gier</span><span><a href="index.html">Lektory</a> · <a href="https://github.com/dregov77/Spolszczenia-Gier" target="_blank" rel="noopener noreferrer">Repozytorium GitHub ↗</a></span></div></footer>
+<div id="shared-scroll-space" aria-hidden="true"></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 'use strict';
@@ -168,7 +170,7 @@ const VOICE_INDEX='https://raw.githubusercontent.com/dregov77/GameReader/main/in
 const KONA_COVER='https://raw.githubusercontent.com/dregov77/GameReader/main/Kona%20II%20Brume/cover.jpg';
 const CACHE_TTL=2*60*1000;
 const $=id=>document.getElementById(id);
-const ui={list:$('list'),query:$('query'),sort:$('sort'),status:$('status'),count:$('count'),reload:$('reload'),all:$('all'),toast:$('toast')};
+const ui={list:$('list'),query:$('query'),sort:$('sort'),status:$('status'),count:$('count'),reload:$('reload'),all:$('all'),toast:$('toast'),scrollSpace:$('shared-scroll-space')};
 const str=x=>typeof x==='string'?x.trim():'';
 const nfmt=new Intl.NumberFormat('pl-PL',{maximumFractionDigits:1});
 const dtfmt=new Intl.DateTimeFormat('pl-PL',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Europe/Warsaw'});
@@ -271,23 +273,44 @@ function releaseLink(r){return r.html_url||RELEASES;}
 function sharedCardId(){
  try{const id=decodeURIComponent((location.hash||'').slice(1));return id.startsWith('spolszczenie-')?id:'';}catch{return '';}
 }
-let pendingShare=Boolean(sharedCardId()||focus);
+// Starsze adresy z parametrem i nowe kotwice wskazują kartę, ale nie filtrują katalogu.
+function wantsSharedCard(){return Boolean(sharedCardId()||(!location.hash&&focus));}
+let pendingShare=wantsSharedCard(),activeCard=null;
+function selectedCardId(){
+ const id=sharedCardId();
+ if(id)return id;
+ if(location.hash||!focus)return '';
+ const item=releases.find(r=>r.tag_name===focus)||releases.find(r=>String(r.id)===focus)||releases.find(matches);
+ return item?cardId(item):'';
+}
+function updateSharedCard(){
+ const id=selectedCardId(),target=id?document.getElementById(id):null;
+ if(activeCard&&activeCard!==target)activeCard.classList.remove('shared-target');
+ activeCard=target;
+ if(!target){ui.scrollSpace.style.height='0px';return null;}
+ target.classList.add('shared-target');
+ // Jeśli wybrana karta jest przy końcu strony, dodaj tylko brakujące miejsce
+ // pod stopką, aby jej górna krawędź mogła dojść do góry okna przeglądarki.
+ const margin=16;
+ const required=Math.ceil(target.getBoundingClientRect().top+window.innerHeight-margin-ui.scrollSpace.getBoundingClientRect().top);
+ ui.scrollSpace.style.height=Math.max(0,required)+'px';
+ return target;
+}
 function scrollToSharedCard(){
  if(!pendingShare)return;
- const id=sharedCardId(),hash=location.hash,requestedFocus=focus;
- const find=()=>id?document.getElementById(id):requestedFocus?ui.list.firstChild:null;
- const target=find();
- if(!target||!target.id||!target.id.startsWith('spolszczenie-'))return;
+ const target=updateSharedCard();
+ if(!target)return;
  pendingShare=false;
+ const hash=location.hash,requestedFocus=focus;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
   if(location.hash!==hash||focus!==requestedFocus)return;
-  const current=find();
-  if(current&&current.id&&current.id.startsWith('spolszczenie-'))current.scrollIntoView({block:'start',behavior:'auto'});
+  const current=updateSharedCard();
+  if(current)current.scrollIntoView({block:'start',behavior:'auto'});
  }));
 }
 function cardId(r){return 'spolszczenie-'+r.tag_name;}
 function shareUrl(r){const u=new URL(PUBLIC_URL);u.hash=encodeURIComponent(cardId(r));return u.href;}
-function matches(r){return !focus||norm(r.tag_name)===norm(focus)||String(r.id)===focus||slug(r.name)===slug(focus);}
+function matches(r){return Boolean(focus)&&(norm(r.tag_name)===norm(focus)||String(r.id)===focus||slug(r.name)===slug(focus));}
 function asset(a){
  const div=el('div','asset');div.append(el('p','asset-name',a.label||a.name));
  if(a.label&&a.label!==a.name)div.append(el('p','asset-info',a.name));
@@ -313,18 +336,18 @@ function card(r){
  const facts=el('dl','facts');detail(facts,'Data wydania',date(r.published_at));detail(facts,'Pobrania plików',r.assets.length&&r.assets.some(a=>Number.isFinite(a.download_count))?nfmt.format(total(r)):'—');a.append(facts);
  const files=el('div','assets');for(const file of r.assets)files.append(asset(file));if(!r.assets.length)files.append(el('p','release-empty','Wydanie nie zawiera osobnych plików do pobrania. Szczegóły znajdziesz na GitHubie.'));a.append(files);
  const actions=el('div','game-actions');actions.append(button('Kopiuj link',()=>copy(shareUrl(r)),'btn ghost'));a.append(actions);
- if(r.body){const details=el('details');details.open=Boolean(focus)||cardId(r)===sharedCardId();details.append(el('summary','','Opis i instrukcja instalacji'),el('div','release-body',r.body),link('Pełny opis na GitHubie ↗',releaseLink(r),'release-source'));a.append(details);}
+ if(r.body){const details=el('details');details.open=false;details.append(el('summary','','Opis i instrukcja instalacji'),el('div','release-body',r.body),link('Pełny opis na GitHubie ↗',releaseLink(r),'release-source'));a.append(details);}
  card.append(a);return card;
 }
 function empty(title,desc,withLink=false){const d=el('div','empty');d.append(el('h3','',title),el('p','',desc));if(withLink)d.append(link('Otwórz wydania na GitHubie ↗',RELEASES,'btn ghost'));ui.list.replaceChildren(d);}
 function render(){
  if(!loaded)return;
  const q=norm(ui.query.value.trim());
- const items=releases.filter(r=>matches(r)&&(!q||norm([r.name,r.tag_name,r.body,...r.assets.map(a=>a.name)].join(' ')).includes(q)));
+ const items=releases.filter(r=>!q||norm([r.name,r.tag_name,r.body,...r.assets.map(a=>a.name)].join(' ')).includes(q));
  const order=ui.sort.value;items.sort((a,b)=>{if(order==='popular')return total(b)-total(a)||cmp.compare(a.name,b.name);if(order==='az')return cmp.compare(a.name,b.name);return (Date.parse(b.published_at)||0)-(Date.parse(a.published_at)||0)||cmp.compare(a.name,b.name);});
- ui.count.textContent='Wyświetlono '+items.length+' z '+releases.length+' wydań';ui.all.hidden=!focus;
- if(!items.length){empty(focus?'Nie znaleziono tego wydania':releases.length?'Brak wyników':'Brak opublikowanych wydań',focus?'Wybierz „Pokaż wszystkie wydania”.':releases.length?'Zmień wyszukiwany tekst.':'Nowe spolszczenia pojawią się po opublikowaniu wydania w GitHub Releases.');return;}
- const frag=document.createDocumentFragment();for(const r of items)frag.append(card(r));ui.list.replaceChildren(frag);
+ ui.count.textContent='Wyświetlono '+items.length+' z '+releases.length+' wydań';ui.all.hidden=true;
+ if(!items.length){empty(releases.length?'Brak wyników':'Brak opublikowanych wydań',releases.length?'Zmień wyszukiwany tekst.':'Nowe spolszczenia pojawią się po opublikowaniu wydania w GitHub Releases.');updateSharedCard();return;}
+ const frag=document.createDocumentFragment();for(const r of items)frag.append(card(r));ui.list.replaceChildren(frag);updateSharedCard();
 }
 function getCache(){try{const c=JSON.parse(localStorage.getItem(CACHE_KEY));return c&&Number.isFinite(c.updated)&&Array.isArray(c.releases)?c:null;}catch{return null;}}
 function putCache(){try{localStorage.setItem(CACHE_KEY,JSON.stringify({updated,releases}));}catch{/* brak miejsca lub niedostępne preferences */}}
@@ -335,7 +358,7 @@ async function refresh(force=false){
  ui.reload.disabled=true;ui.list.setAttribute('aria-busy','true');ui.status.classList.remove('error');
  try{
   if(!loaded){const c=getCache();if(c){releases=sanitize(c.releases);updated=c.updated;loaded=true;render();}}
-  if(!force&&loaded&&Date.now()-updated<CACHE_TTL&&(!sharedCardId()||releases.some(r=>cardId(r)===sharedCardId()))){status('Źródło: GitHub Releases (pamięć podręczna)');return;}
+  if(!force&&loaded&&Date.now()-updated<CACHE_TTL&&(!wantsSharedCard()||releases.some(r=>cardId(r)===selectedCardId()))){status('Źródło: GitHub Releases (pamięć podręczna)');return;}
   status('Aktualizuję katalog…');
   const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),30000);
   try{
@@ -359,8 +382,11 @@ async function refresh(force=false){
  finally{ui.reload.disabled=false;ui.list.setAttribute('aria-busy','false');scrollToSharedCard();}
 }
 ui.query.addEventListener('input',render);ui.sort.addEventListener('change',render);ui.reload.addEventListener('click',()=>refresh(true));ui.all.addEventListener('click',clearFocus);
-window.addEventListener('popstate',()=>{focus=new URLSearchParams(location.search).get('release')||'';pendingShare=Boolean(sharedCardId()||focus);render();if(ui.list.getAttribute('aria-busy')!=='true')scrollToSharedCard();});
-window.addEventListener('hashchange',()=>{pendingShare=Boolean(sharedCardId());if(ui.list.getAttribute('aria-busy')!=='true')scrollToSharedCard();});
+window.addEventListener('popstate',()=>{focus=new URLSearchParams(location.search).get('release')||'';pendingShare=wantsSharedCard();if(pendingShare)ui.query.value='';render();if(ui.list.getAttribute('aria-busy')!=='true')scrollToSharedCard();});
+window.addEventListener('hashchange',()=>{pendingShare=wantsSharedCard();if(pendingShare&&ui.query.value){ui.query.value='';render();}else updateSharedCard();if(ui.list.getAttribute('aria-busy')!=='true')scrollToSharedCard();});
+window.addEventListener('resize',updateSharedCard);
+ui.list.addEventListener('toggle',updateSharedCard,true);
+if(pendingShare)ui.query.value='';
 refresh();
 </script>
 </body>

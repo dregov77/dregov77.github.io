@@ -67,7 +67,8 @@ select{max-width:100%;cursor:pointer}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
 .game{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-width:0;box-shadow:0 12px 25px #0002}
 .game{scroll-margin-top:16px}
-.game:target{outline:2px solid var(--accent);outline-offset:3px}
+.game.shared-target{outline:4px solid var(--accent);outline-offset:3px;box-shadow:0 12px 25px #0002,0 0 0 7px #d9ee9522}
+#shared-scroll-space{height:0;pointer-events:none;overflow-anchor:none}
 .cover{height:184px;position:relative;background:linear-gradient(140deg,#2c404a,#16242e 60%,#263528);overflow:hidden;display:grid;place-items:center}
 .cover img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#101a23}
 .cover .fallback{color:#d5e6db;max-width:80%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.01em}
@@ -143,6 +144,7 @@ nav a[aria-current="page"]{color:var(--accent)}
 </div></section>
 </main>
 <footer><div class="wrap foot"><span>Dregov77 · Niezależne paczki lektorskie. Nie jest to oficjalna strona aplikacji GameReader.</span><span><a href="spolszczenia.html">Spolszczenia</a> · <a href="https://github.com/dregov77/GameReader" target="_blank" rel="noopener noreferrer">Repozytorium GitHub ↗</a></span></div></footer>
+<div id="shared-scroll-space" aria-hidden="true"></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
 'use strict';
@@ -154,7 +156,7 @@ const RELEASE_API = 'https://api.github.com/repos/dregov77/GameReader/releases';
 const DOWNLOAD_CACHE_KEY = 'dregov77-voicepack-downloads-v1';
 const DOWNLOAD_CACHE_TTL = 2*60*1000;
 const $ = id => document.getElementById(id);
-const ui = {list:$('list'),query:$('query'),sort:$('sort'),status:$('status'),count:$('count'),reload:$('reload'),all:$('all'),toast:$('toast'),downloads:$('download-status')};
+const ui = {list:$('list'),query:$('query'),sort:$('sort'),status:$('status'),count:$('count'),reload:$('reload'),all:$('all'),toast:$('toast'),downloads:$('download-status'),scrollSpace:$('shared-scroll-space')};
 let packs = [], loaded = false, focus = new URLSearchParams(location.search).get('game') || '', toastTimer;
 let downloadCounts = new Map(), downloadsUpdated = 0, pendingAnchor = location.hash === '#jak-zainstalowac';
 const fmt = new Intl.NumberFormat('pl-PL',{maximumFractionDigits:1});
@@ -255,23 +257,44 @@ async function copy(value){
 function sharedCardId(){
  try{const id=decodeURIComponent((location.hash||'').slice(1));return id.startsWith('lektor-')?id:'';}catch{return '';}
 }
-let pendingShare=Boolean(sharedCardId()||focus);
+// Starsze adresy z parametrem i nowe kotwice wskazują kartę, ale nie filtrują katalogu.
+function wantsSharedCard(){return Boolean(sharedCardId()||(!location.hash&&focus));}
+let pendingShare=wantsSharedCard(),activeCard=null;
+function selectedCardId(){
+ const id=sharedCardId();
+ if(id)return id;
+ if(location.hash||!focus)return '';
+ const item=packs.find(p=>str(p.id)===focus)||packs.find(matchesFocus);
+ return item?cardId(item):'';
+}
+function updateSharedCard(){
+ const id=selectedCardId(),target=id?document.getElementById(id):null;
+ if(activeCard&&activeCard!==target)activeCard.classList.remove('shared-target');
+ activeCard=target;
+ if(!target){ui.scrollSpace.style.height='0px';return null;}
+ target.classList.add('shared-target');
+ // Jeśli wybrana karta jest przy końcu strony, dodaj tylko brakujące miejsce
+ // pod stopką, aby jej górna krawędź mogła dojść do góry okna przeglądarki.
+ const margin=16;
+ const required=Math.ceil(target.getBoundingClientRect().top+window.innerHeight-margin-ui.scrollSpace.getBoundingClientRect().top);
+ ui.scrollSpace.style.height=Math.max(0,required)+'px';
+ return target;
+}
 function scrollToSharedCard(){
  if(!pendingShare)return;
- const id=sharedCardId(),hash=location.hash,requestedFocus=focus;
- const find=()=>id?document.getElementById(id):requestedFocus?ui.list.firstChild:null;
- const target=find();
- if(!target||!target.id||!target.id.startsWith('lektor-'))return;
+ const target=updateSharedCard();
+ if(!target)return;
  pendingShare=false;
+ const hash=location.hash,requestedFocus=focus;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
   if(location.hash!==hash||focus!==requestedFocus)return;
-  const current=find();
-  if(current&&current.id&&current.id.startsWith('lektor-'))current.scrollIntoView({block:'start',behavior:'auto'});
+  const current=updateSharedCard();
+  if(current)current.scrollIntoView({block:'start',behavior:'auto'});
  }));
 }
 function cardId(p){return 'lektor-'+(str(p.id)||slug(p.name));}
 function shareUrl(p){const u=new URL(PUBLIC_URL);u.hash=encodeURIComponent(cardId(p));return u.href;}
-function matchesFocus(p){const f=normalize(focus);return !f||normalize(p.id)===f||slug(p.name)===slug(focus);}
+function matchesFocus(p){const f=normalize(focus);return Boolean(f)&&(normalize(p.id)===f||slug(p.name)===slug(focus));}
 function card(p,openDetails){
  const title=str(p.name)||'Paczka bez nazwy',a=el('article','game');a.id=cardId(p);
  const cover=el('div','cover');const placeholder=el('div','fallback');placeholder.append(mark(),el('span','',title));cover.append(placeholder);
@@ -299,12 +322,12 @@ function empty(title,description){const d=el('div','empty');d.append(el('h3','',
 function render(){
  if(!loaded)return;
  const q=normalize(ui.query.value.trim());
- const items=packs.filter(p=>matchesFocus(p)&&(!q||normalize([p.name,p.author,p.locale,p.description,p.tts_engine,p.tts_voice].filter(Boolean).join(' ')).includes(q)));
+ const items=packs.filter(p=>!q||normalize([p.name,p.author,p.locale,p.description,p.tts_engine,p.tts_voice].filter(Boolean).join(' ')).includes(q));
  const order=ui.sort.value;items.sort((a,b)=>{if(order==='new')return (dateValue(b.published_at)||0)-(dateValue(a.published_at)||0)||cmp.compare(a.name,b.name);if(order==='size')return (Number(b.file_size_bytes)||0)-(Number(a.file_size_bytes)||0)||cmp.compare(a.name,b.name);return (order==='za'?-1:1)*cmp.compare(a.name,b.name);});
  ui.count.textContent='Wyświetlono '+items.length+' z '+packs.length+' paczek';
- ui.all.hidden=!focus;
- if(!items.length){empty(focus?'Nie znaleziono tej paczki':packs.length?'Brak wyników wyszukiwania':'Katalog jest pusty',focus?'Wybierz „Pokaż wszystkie gry”, aby wrócić do katalogu.':packs.length?'Zmień wyszukiwany tekst.':'Nowe paczki pojawią się po dodaniu do index.json.');return;}
- const frag=document.createDocumentFragment();for(const p of items)frag.append(card(p,Boolean(focus)||cardId(p)===sharedCardId()));ui.list.replaceChildren(frag);
+ ui.all.hidden=true;
+ if(!items.length){empty(packs.length?'Brak wyników wyszukiwania':'Katalog jest pusty',packs.length?'Zmień wyszukiwany tekst.':'Nowe paczki pojawią się po dodaniu do index.json.');updateSharedCard();return;}
+ const frag=document.createDocumentFragment();for(const p of items)frag.append(card(p,false));ui.list.replaceChildren(frag);updateSharedCard();
 }
 function clearFocus(){focus='';pendingShare=false;const u=new URL(location.href);u.searchParams.delete('game');history.replaceState(null,'',u);ui.query.value='';render();}
 async function refresh(forceCounts=false){
@@ -323,14 +346,17 @@ async function refresh(forceCounts=false){
   const updated=dateValue(data.generated_at);
   ui.status.textContent='Źródło: index.json na GitHubie'+(Number.isFinite(updated)?' · Indeks z '+dateTimeFmt.format(updated):'')+(valid.length!==data.voice_packs.length?' · Pominięto nieprawidłowe wpisy.':'');
  }catch(e){ui.status.classList.add('error');ui.status.textContent='Nie udało się odczytać index.json. '+(e.name==='AbortError'?'Przekroczono czas oczekiwania.':e.message||'Błąd połączenia.')+(loaded?' Wyświetlam ostatnio wczytane dane.':'');if(!loaded){ui.count.textContent='Katalog niedostępny';empty('Nie można wczytać katalogu','Sprawdź połączenie z internetem i publiczny dostęp do pliku index.json. Następnie kliknij „Odśwież katalog”.');const d=ui.list.firstChild;d.append(link('Zobacz wydania na GitHubie ↗','https://github.com/dregov77/GameReader/releases','btn ghost'));}}
- finally{clearTimeout(timeout);ui.list.setAttribute('aria-busy','false');scrollToInstallation();if(location.hash!=='#jak-zainstalowac')scrollToSharedCard();await counters;ui.reload.disabled=false;}
+ finally{clearTimeout(timeout);ui.list.setAttribute('aria-busy','false');scrollToInstallation();if(location.hash!=='#jak-zainstalowac')scrollToSharedCard();await counters;ui.reload.disabled=false;updateSharedCard();}
 }
 $('copy-repo').addEventListener('click',()=>copy(REPO));ui.query.addEventListener('input',render);ui.sort.addEventListener('change',render);ui.reload.addEventListener('click',()=>refresh(true));ui.all.addEventListener('click',clearFocus);
-window.addEventListener('popstate',()=>{focus=new URLSearchParams(location.search).get('game')||'';pendingShare=Boolean(sharedCardId()||focus);render();if(ui.list.getAttribute('aria-busy')!=='true'&&location.hash!=='#jak-zainstalowac')scrollToSharedCard();});
+window.addEventListener('popstate',()=>{focus=new URLSearchParams(location.search).get('game')||'';pendingShare=wantsSharedCard();if(pendingShare)ui.query.value='';render();if(ui.list.getAttribute('aria-busy')!=='true'&&location.hash!=='#jak-zainstalowac')scrollToSharedCard();});
 window.addEventListener('hashchange',()=>{pendingAnchor=ui.list.getAttribute('aria-busy')==='true'&&location.hash==='#jak-zainstalowac';
- if(location.hash==='#jak-zainstalowac'){pendingShare=false;return;}
- pendingShare=Boolean(sharedCardId());if(ui.list.getAttribute('aria-busy')!=='true')scrollToSharedCard();
+ if(location.hash==='#jak-zainstalowac'){pendingShare=false;updateSharedCard();return;}
+ pendingShare=wantsSharedCard();if(pendingShare&&ui.query.value){ui.query.value='';render();}else updateSharedCard();if(ui.list.getAttribute('aria-busy')!=='true')scrollToSharedCard();
 });
+window.addEventListener('resize',updateSharedCard);
+ui.list.addEventListener('toggle',updateSharedCard,true);
+if(pendingShare)ui.query.value='';
 readDownloadCache();
 refresh();
 </script>

@@ -153,7 +153,7 @@ nav a[aria-current="page"]{color:var(--accent)}
 <noscript><p>Włącz JavaScript, aby odczytać bieżący katalog, lub <a href="https://github.com/dregov77/Spolszczenia-Gier/releases">przejdź do wydań na GitHubie</a>.</p></noscript>
 </section>
 </main>
-<footer><div class="wrap foot"><span>Dregov77 · Spolszczenia gier</span><span><a href="index.html">Lektory</a> · <a href="https://github.com/dregov77/Spolszczenia-Gier" target="_blank" rel="noopener noreferrer">Repozytorium GitHub ↗</a></span></div></footer>
+<footer><div class="wrap foot"><span>Dregov77 · Spolszczenia gier</span><span><a href="index.html">Lektory</a></span></div></footer>
 <div id="shared-scroll-space" aria-hidden="true"></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script>
@@ -336,7 +336,7 @@ function card(r){
  const facts=el('dl','facts');detail(facts,'Data wydania',date(r.published_at));detail(facts,'Pobrania plików',r.assets.length&&r.assets.some(a=>Number.isFinite(a.download_count))?nfmt.format(total(r)):'—');a.append(facts);
  const files=el('div','assets');for(const file of r.assets)files.append(asset(file));if(!r.assets.length)files.append(el('p','release-empty','Wydanie nie zawiera osobnych plików do pobrania. Szczegóły znajdziesz na GitHubie.'));a.append(files);
  const actions=el('div','game-actions');actions.append(button('Kopiuj link',()=>copy(shareUrl(r)),'btn ghost'));a.append(actions);
- if(r.body){const details=el('details');details.open=false;details.append(el('summary','','Opis i instrukcja instalacji'),el('div','release-body',r.body),link('Pełny opis na GitHubie ↗',releaseLink(r),'release-source'));a.append(details);}
+ if(r.body){const details=el('details');details.open=false;details.append(el('summary','','Opis i instrukcja instalacji'),el('div','release-body',r.body));a.append(details);}
  card.append(a);return card;
 }
 function empty(title,desc,withLink=false){const d=el('div','empty');d.append(el('h3','',title),el('p','',desc));if(withLink)d.append(link('Otwórz wydania na GitHubie ↗',RELEASES,'btn ghost'));ui.list.replaceChildren(d);}

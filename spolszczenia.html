@@ -79,6 +79,10 @@ dt{font-size:11px;color:var(--muted);margin:0}
 dd{font-size:14px;font-weight:650;margin:1px 0 0;overflow-wrap:anywhere}
 .game-actions{display:flex;gap:7px;flex-wrap:wrap}
 .game-actions .primary{flex:1}
+.youtube-preview{width:100%;margin-top:8px}
+.youtube-preview:hover{background:#30252b;border-color:#e65353}
+.youtube-icon{display:inline-flex;flex:0 0 24px;width:24px;height:17px;border-radius:5px;background:#ff0033;align-items:center;justify-content:center}
+.youtube-icon:after{content:"";border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:7px solid #fff;margin-left:2px}
 details{margin-top:14px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--text);padding:6px 0}
 .description{white-space:pre-wrap;margin:8px 0}
@@ -181,6 +185,31 @@ function norm(x){return String(x??'').toLowerCase().replace(/ł/g,'l').normalize
 function slug(x){return norm(x).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
 function link(label,href,cls){const a=el('a',cls,label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;}
+// Filmy demonstracyjne Dregov77 – dopasowanie po nazwie gry lub tagu wydania.
+const PREVIEW_VIDEOS=Object.freeze({
+ 'kona-2':'https://youtu.be/nioxiduLooo',
+ 'kona-2-brume':'https://youtu.be/nioxiduLooo',
+ 'call-of-juarez':'https://youtu.be/567mlD8LWzY',
+ 'call-of-juarez-gunslinger':'https://youtu.be/567mlD8LWzY',
+ 'ready-or-not':'https://youtu.be/rcPQfGaZcVY',
+ 'swat-commander':'https://youtu.be/gQT7aWMYHc4',
+ 's-w-a-t-commander':'https://youtu.be/gQT7aWMYHc4',
+ 'the-long-dark':'https://youtu.be/wXyxTkHSawo'
+});
+function previewKey(name){
+ const value=String(name??'').replace(/_/g,' ').replace(/\b(?:v(?:er(?:sion|sja)?)?\s*)?\d+(?:[._-]\d+)+\b/gi,' ');
+ return slug(value).split('-').filter(w=>w&&!['spolszczenie','spolszczenia','polski','polskie','polska','lektor','lektora','paczka','do','gry','polish','translation','voicepack','pl','installer','instalator','wersja','version','v'].includes(w)).join('-').replace(/^kona-ii(?=-|$)/,'kona-2');
+}
+function previewLink(title,...aliases){
+ const key=[title,...aliases].map(previewKey).find(k=>Object.hasOwn(PREVIEW_VIDEOS,k));
+ if(!key)return null;
+ const a=link('',PREVIEW_VIDEOS[key],'btn ghost youtube-preview');
+ a.setAttribute('aria-label','Podgląd – '+title+' (YouTube, nowa karta)');
+ a.title='Zobacz film na YouTube';
+ const icon=el('span','youtube-icon');icon.setAttribute('aria-hidden','true');
+ a.append(icon,el('span','','Podgląd'));
+ return a;
+}
 function button(label,fn,cls='btn'){const b=el('button',cls,label);b.type='button';b.addEventListener('click',fn);return b;}
 function safeGitHubURL(value,kind){
  try{const u=new URL(value);const prefix='/dregov77/spolszczenia-gier/releases/'+(kind==='asset'?'download/':'tag/');return u.protocol==='https:'&&u.hostname.toLowerCase()==='github.com'&&!u.username&&!u.password&&!u.port&&u.pathname.toLowerCase().startsWith(prefix)?u.href:'';}catch{return '';}
@@ -336,6 +365,7 @@ function card(r){
  const facts=el('dl','facts');detail(facts,'Data wydania',date(r.published_at));detail(facts,'Pobrania plików',r.assets.length&&r.assets.some(a=>Number.isFinite(a.download_count))?nfmt.format(total(r)):'—');a.append(facts);
  const files=el('div','assets');for(const file of r.assets)files.append(asset(file));if(!r.assets.length)files.append(el('p','release-empty','Wydanie nie zawiera osobnych plików do pobrania. Szczegóły znajdziesz na GitHubie.'));a.append(files);
  const actions=el('div','game-actions');actions.append(button('Kopiuj link',()=>copy(shareUrl(r)),'btn ghost'));a.append(actions);
+ const preview=previewLink(r.name,r.tag_name);if(preview)a.append(preview);
  if(r.body){const details=el('details');details.open=false;details.append(el('summary','','Opis i instrukcja instalacji'),el('div','release-body',r.body));a.append(details);}
  card.append(a);return card;
 }
